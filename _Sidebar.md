@@ -3,7 +3,7 @@
 <b>Simulatore ALU 74181</b>
 <hr>
 
-<a href="./Home.md">Home</a><br>
+<a href="https://github.com/Leo-Galli/74181/wiki">Home</a><br>
 
 <b>Setup</b><br>
 <a href="./Installazione-e-Requisiti.md">• Requisiti</a><br>
