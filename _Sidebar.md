@@ -1,0 +1,26 @@
+<div align="left" style="font-family:monospace; font-size:14px; line-height:1.4;">
+
+<b>Simulatore ALU 74181</b>
+<hr>
+
+<a href="./Home.md">Home</a><br>
+
+<b>Setup</b><br>
+<a href="./Installazione-e-Requisiti.md">• Requisiti</a><br>
+<a href="./Uso-del-Simulatore.md">• Uso</a><br>
+
+<b>Struttura</b><br>
+<a href="./Struttura-File.md">• File</a><br>
+<a href="./Architettura-Interna.md">• Architettura</a><br>
+<a href="./Flag-e-Segnali.md">• Flag</a><br>
+
+<b>Analisi</b><br>
+<a href="./Benchmark-e-Clock-Simulato.md">• Benchmark</a><br>
+
+<b>Sviluppo</b><br>
+<a href="./Contributi-e-Bug-Tracking.md">• Contributi</a><br>
+
+<b>Info</b><br>
+<a href="./Licenza-e-Crediti.md">• Licenza</a><br>
+
+</div>
