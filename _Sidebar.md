@@ -7,7 +7,7 @@
 
 <b>Setup</b><br>
 <a href="https://github.com/Leo-Galli/74181/wiki/Requisiti">• Requisiti</a><br>
-<a href="./Uso-del-Simulatore.md">• Uso</a><br>
+<a href="https://github.com/Leo-Galli/74181/wiki/Utilizzo">• Utilizzo</a><br>
 
 <b>Struttura</b><br>
 <a href="./Struttura-File.md">• File</a><br>
