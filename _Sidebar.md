@@ -18,7 +18,7 @@
 <a href="https://github.com/Leo-Galli/74181/wiki/Benchmark">• Benchmark</a><br>
 
 <b>Sviluppo</b><br>
-<a href="./Contributi-e-Bug-Tracking.md">• Contributi</a><br>
+<a href="https://github.com/Leo-Galli/74181/wiki/Contributi">• Contributi</a><br>
 
 <b>Info</b><br>
 <a href="./Licenza-e-Crediti.md">• Licenza</a><br>
