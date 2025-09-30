@@ -11,7 +11,7 @@
 
 <b>Struttura</b><br>
 <a href="https://github.com/Leo-Galli/74181/wiki/File">• File</a><br>
-<a href="./Architettura-Interna.md">• Architettura</a><br>
+<a href="https://github.com/Leo-Galli/74181/wiki/Architettura">• Architettura</a><br>
 <a href="./Flag-e-Segnali.md">• Flag</a><br>
 
 <b>Analisi</b><br>
