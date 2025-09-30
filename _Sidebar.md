@@ -15,7 +15,7 @@
 <a href="https://github.com/Leo-Galli/74181/wiki/Flags-e-Segnali">• Flag e Segnali</a><br>
 
 <b>Analisi</b><br>
-<a href="./Benchmark-e-Clock-Simulato.md">• Benchmark</a><br>
+<a href="https://github.com/Leo-Galli/74181/wiki/Benchmark">• Benchmark</a><br>
 
 <b>Sviluppo</b><br>
 <a href="./Contributi-e-Bug-Tracking.md">• Contributi</a><br>
