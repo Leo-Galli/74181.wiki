@@ -6,7 +6,7 @@
 <a href="https://github.com/Leo-Galli/74181/wiki">Home</a><br>
 
 <b>Setup</b><br>
-<a href="./Installazione-e-Requisiti.md">• Requisiti</a><br>
+<a href="https://github.com/Leo-Galli/74181/wiki/Requisiti">• Requisiti</a><br>
 <a href="./Uso-del-Simulatore.md">• Uso</a><br>
 
 <b>Struttura</b><br>
