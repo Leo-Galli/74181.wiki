@@ -27,19 +27,6 @@ Il simulatore include anche una versione estesa a **32 bit**, realizzata tramite
 
 ---
 
-## Struttura documentazione
-
-- [Installazione e Requisiti](./Installazione-e-Requisiti.md)  
-- [Uso del Simulatore](./Uso-del-Simulatore.md)  
-- [Struttura File](./Struttura-File.md)  
-- [Architettura Interna](./Architettura-Interna.md)  
-- [Flag e Segnali](./Flag-e-Segnali.md)  
-- [Benchmark e Clock Simulato](./Benchmark-e-Clock-Simulato.md)  
-- [Contributi e Bug Tracking](./Contributi-e-Bug-Tracking.md)  
-- [Licenza e Crediti](./Licenza-e-Crediti.md)  
-
----
-
 ## Riferimenti
 
 - Datasheet originale Texas Instruments – **SN74181**  
