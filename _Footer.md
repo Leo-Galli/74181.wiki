@@ -6,6 +6,6 @@
 <a href="./Home.md">Wiki</a> · 
 <a href="LICENSE">Licenza</a>  
 
-<sub>© 2025 Leo Galli — Distribuito sotto GPL-3.0</sub>
+<sub>© 2025 Leonardo Galli — Distribuito sotto GPL-3.0</sub>
 
 </div>
