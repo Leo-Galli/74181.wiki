@@ -8,6 +8,7 @@
 <b>Setup</b><br>
 <a href="https://github.com/Leo-Galli/74181/wiki/Requisiti">• Requisiti</a><br>
 <a href="https://github.com/Leo-Galli/74181/wiki/Utilizzo">• Utilizzo</a><br>
+<a href="https://github.com/Leo-Galli/74181/wiki/Manuale">• Manuale Utente</a><br>
 
 <b>Struttura</b><br>
 <a href="https://github.com/Leo-Galli/74181/wiki/File">• File</a><br>
