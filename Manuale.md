@@ -2,43 +2,51 @@
 
 ## Introduzione
 
-Il **Simulatore ALU 74181** è un ambiente software completo, scritto in linguaggio C conforme allo standard C99, che riproduce fedelmente il comportamento del chip storico **Texas Instruments 74181**, una delle prime Unità Aritmetiche e Logiche (ALU) integrate al mondo. Progettato negli anni '70, il 74181 è stato un componente fondamentale nell’evoluzione delle architetture di calcolo, utilizzato in minicomputer come il PDP-11 e in sistemi embedded dell’epoca.
+Il **Simulatore ALU 74181** è un programma realizzato in linguaggio C conforme allo standard C99, ideato per riprodurre in modo realistico il funzionamento del celebre chip **Texas Instruments 74181**, una delle prime Unità Aritmetiche e Logiche (ALU) integrate della storia.  
 
-Questo simulatore non si limita a emulare le 32 funzioni logiche e aritmetiche del chip originale, ma estende le sue capacità a **32 bit** tramite una cascata di 8 unità collegate in modalità **PIPO (Parallel-In Parallel-Out)**, introducendo anche meccanismi di **propagazione del carry** e **sincronizzazione con clock reale**. È pensato per:
+Questo componente rappresentò un passo fondamentale nello sviluppo dei microprocessori e delle architetture di calcolo moderne. Con il simulatore è possibile sperimentare direttamente, in un ambiente software semplice e multipiattaforma, le stesse funzioni logiche e aritmetiche che caratterizzavano le ALU dei computer degli anni ’70.
 
-- **Scopi didattici**: insegnamento di logica digitale, architettura dei calcolatori e progettazione di CPU.
-- **Sperimentazione**: verifica di microistruzioni, analisi di flag (Carry, Zero, Overflow) e studio del comportamento temporale.
-- **Retrocomputing**: esplorazione storica di tecnologie che hanno gettato le basi dell’informatica moderna.
+Il simulatore amplia le capacità del chip originale fino a **32 bit**, utilizzando una configurazione in cascata di 8 unità collegate in modalità **PIPO (Parallel-In Parallel-Out)**. Questa scelta consente di comprendere non solo le operazioni di base, ma anche i principi di propagazione del **carry**, la sincronizzazione tramite **clock** e la gestione dei segnali logici in sistemi paralleli.
 
-Il programma include inoltre strumenti ausiliari come convertitori binario/decimale, una calcolatrice avanzata con parser di espressioni, un sistema di memoria dinamica e un motore di rilevamento hardware multipiattaforma.
+È pensato per un utilizzo accessibile a tutti, anche a chi non ha conoscenze avanzate di elettronica o programmazione, e si rivolge a:
+- studenti di informatica e ingegneria elettronica;
+- appassionati di retrocomputing;
+- utenti curiosi di esplorare i fondamenti del calcolo digitale.
 
 ---
 
-## Avvio del programma
+## 1. Avvio del programma
 
-Per eseguire il simulatore, seguire questi passaggi:
+### Requisiti
 
-1. Clonare il repository o aprire un ambiente di sviluppo (es. GitHub Codespaces).
-2. Compilare il codice sorgente con un compilatore C99-compatibile:
+- Sistema operativo: Windows 7 o successivo, qualsiasi distribuzione Linux, macOS.  
+- Compilatore C compatibile con lo standard C99 (GCC, Clang o MinGW).  
+- Non sono necessarie librerie o dipendenze esterne.
+
+### Installazione e compilazione
+
+1. Clonare il repository ufficiale:
+   ```bash
+   git clone https://github.com/Leo-Galli/74181.git
+   cd 74181
+   ```
+2. Compilare il codice sorgente:
    ```bash
    gcc main.c -o simulatore
    ```
 3. Avviare l’eseguibile:
    ```bash
-   ./simulatore        # Linux / macOS
-   simulatore.exe      # Windows (se necessario)
+   ./simulatore       # Linux / macOS
+   simulatore.exe     # Windows
    ```
 
-> **Requisiti minimi**:  
-> - Sistema operativo: Windows 7+, Linux (qualsiasi distribuzione), macOS  
-> - Compilatore: GCC, Clang o MinGW  
-> - Nessuna libreria esterna richiesta
+Dopo l’avvio, comparirà l’interfaccia principale, ispirata all’estetica dei terminali storici.  
 
 ---
 
-## Menu principale
+## 2. Menu principale
 
-All’avvio, il programma presenta un’interfaccia testuale ASCII art con un menu strutturato:
+All’apertura, il simulatore mostra una schermata introduttiva in **ASCII art**, seguita dal menu delle funzioni principali.
 
 ```
 ╔════════════════════════════════════════════════════════════╗
@@ -81,154 +89,148 @@ All’avvio, il programma presenta un’interfaccia testuale ASCII art con un me
 ╚════════════════════════════════════════════════════════════╝
 ```
 
-Per selezionare un’opzione, digitare il numero corrispondente e premere **Invio**. L’input viene validato: solo valori interi da 0 a 9 sono accettati.
+Per eseguire un’operazione è sufficiente digitare il numero corrispondente e premere **Invio**.  
+Il programma accetta esclusivamente valori numerici da 0 a 9, garantendo la massima semplicità d’uso.
 
 ---
 
-## Descrizione dettagliata delle opzioni
+## 3. Operazioni principali
 
-### 1. Operazioni Logiche (ALU 74181 - Singolo)
+### 3.1 – Operazioni Logiche (ALU Singolo)
 
-Simula un singolo chip **74181 a 4 bit** in tempo reale. L’utente deve fornire:
+Questa modalità riproduce il comportamento di **un singolo chip 74181 a 4 bit**.  
+L’utente inserisce i valori dei due operandi A e B in formato binario, il segnale di **carry-in (Cn)**, la **modalità** (0 per aritmetica, 1 per logica) e i **segnali di controllo S0–S3** che determinano l’operazione da eseguire.
 
-- **Cn**: Carry-in (0 o 1)
-- **M**: Modalità (0 = aritmetica, 1 = logica)
-- **A0–A3, B0–B3**: operandi binari (bit meno significativo = A0/B0)
-- **S0–S3**: segnali di selezione funzione
+L’output mostra:
+- Il risultato binario a 4 bit (F0–F3).
+- I flag di stato (Carry-out, Propagate, Generate, e A=B).
+- Una rappresentazione leggibile del risultato in decimale.
 
-L’output include:
-- **F0–F3**: risultato a 4 bit
-- **A = B**: flag di uguaglianza (1 se tutti i bit coincidono)
-- **P (Propagate)** e **G (Generate)**: segnali usati per il carry lookahead
-- **Cn+4**: carry-out, utile per collegamenti in cascata
+Il risultato viene salvato automaticamente nel file `risultati_alu_74181.txt` e nella memoria interna del programma.
 
-I risultati vengono salvati in memoria dinamica e nel file `risultati_alu_74181.txt` con formattazione ASCII art.
+Questa sezione permette di capire come un’ALU decide, bit per bit, le operazioni logiche come **AND**, **OR**, **XOR** e i complementi logici. È ideale per esperimenti di base e per comprendere la differenza tra logica booleana e aritmetica binaria.
 
 ---
 
-### 2. Operazioni Logiche (ALU 74181 - Singolo con clock)
+### 3.2 – Operazioni Logiche con Clock
 
-Identica all’opzione 1, ma introduce un **ritardo di 2 secondi** calcolato in base alla frequenza del processore host. Questo ritardo simula il tempo di propagazione del segnale elettrico all’interno del chip reale, rendendo l’esperienza più realistica per studi di temporizzazione e latenza.
+Analoga alla precedente, ma introduce un **ritardo temporale di 2 secondi**.  
+Questo ritardo simula la propagazione fisica dei segnali elettrici all’interno di un chip reale, rendendo l’esperienza più vicina al funzionamento di una ALU effettiva.  
 
----
-
-### 3. Operazioni Algebriche
-
-Una **calcolatrice avanzata** con cinque modalità operative:
-
-1. **Somma sequenziale**: accumula valori finché non viene inserito un carattere non numerico.
-2. **Sottrazione sequenziale**: il primo numero è il minuendo; gli altri vengono sottratti in sequenza.
-3. **Moltiplicazione sequenziale**: prodotto di una serie di numeri.
-4. **Divisione sequenziale**: il primo numero è il dividendo; ogni successivo è un divisore (con controllo per divisione per zero).
-5. **Espressione matematica**: valuta espressioni complesse come `(10 + 5) * 2 - 4`, con supporto a parentesi, operatori aritmetici e numeri interi.
-
-Il parser convalida l’espressione prima dell’esecuzione per evitare comandi malevoli. I risultati vengono salvati in `risultato_operazione.txt` e nella memoria interna.
+È utile per studiare i tempi di reazione e la latenza nelle operazioni digitali.
 
 ---
 
-### 4. Convertitore Binario → Decimale
+### 3.3 – Operazioni Algebriche
 
-Converte una stringa binaria (massimo 32 bit, es. `"1101"`) nel suo equivalente decimale (`13`).  
-- **Input manuale**: inserimento diretto da tastiera.  
-- **Input da file**: legge da `input_bin.txt` nel formato `Numero Binario: <1101>`.  
-- **Validazione**: rifiuta stringhe contenenti caratteri diversi da `0` e `1`.  
-- **Output**: mostrato a schermo e salvato in `risultati_dec.txt`.
+Il simulatore include una calcolatrice integrata in grado di gestire:
+- somme e sottrazioni sequenziali;
+- moltiplicazioni e divisioni con controllo degli errori;
+- espressioni complesse con parentesi e operatori misti.
 
----
+Esempio di input accettato:
+```
+(10 + 5) * 3 - 4
+```
 
-### 5. Convertitore Decimale → Binario
+Il risultato viene analizzato e validato da un parser interno per garantire la correttezza dell’espressione. Tutti i risultati sono salvati in `risultato_operazione.txt`.
 
-Converte un numero intero non negativo (es. `25`) in rappresentazione binaria (`"11001"`).  
-- **Input manuale o da file** (`input_dec.txt`).  
-- **Output**: stringa binaria senza zeri iniziali (eccetto per il valore 0).  
-- **Salvataggio**: in `risultati_bin.txt`.
-
----
-
-### 6. ALU in Modalità PIPO (32 bit - 8x74181)
-
-Simula un’ALU a **32 bit** composta da **8 chip 74181 collegati in cascata**. Ogni chip gestisce un nibble (4 bit). I dati vengono caricati in **registri PIPO** (Parallel-In Parallel-Out) implementati con flip-flop SR sincronizzati.
-
-**Input richiesti**:
-- Due operandi decimali a 32 bit (es. `4294967295`)
-- Segnali di controllo globali: Cn, M, S0–S3
-
-**Funzionalità**:
-- Propagazione del carry tra i nibble
-- Caricamento parallelo degli operandi nei registri
-- Lettura parallela del risultato
-
-Il risultato viene mostrato in formato decimale e salvato in `risultati_alu32.txt`.
+Questa funzione non emula direttamente la logica della 74181, ma integra il simulatore con una calcolatrice estesa utile per test e confronti numerici.
 
 ---
 
-### 7. ALU in Modalità PIPO (32 bit - 8x74181 con clock)
+### 3.4 – Convertitore Binario → Decimale
 
-Identica all’opzione 6, ma con un **ritardo di 2 secondi** basato sulla frequenza del processore host, per simulare il tempo di elaborazione di un sistema reale.
+Converte una sequenza binaria (massimo 32 bit) in numero decimale.  
+L’utente può digitare direttamente la sequenza o fornirla in un file `input_bin.txt`.
 
----
+Esempio:
+```
+Input: 1101
+Output: 13
+```
 
-### 8. Visualizza Memoria
-
-Mostra lo **storico dei risultati** salvati in un buffer dinamico allocato con `malloc`/`realloc`. Include:
-
-- **Contenuto**: elenco di tutti i valori salvati (carry-out, risultati algebrici, ecc.)
-- **Stato della memoria**: numero di celle allocate vs celle utilizzate
-- **Espansione automatica**: la memoria raddoppia la capacità quando piena
-
-Questa funzione è utile per il debug e per tracciare la cronologia delle operazioni eseguite durante una sessione.
+Il programma verifica che l’input contenga solo caratteri validi (`0` e `1`), mostrando un messaggio d’errore in caso contrario.
 
 ---
 
-### 9. Calcolo del Clock
+### 3.5 – Convertitore Decimale → Binario
 
-Questo modulo rileva automaticamente il processore host e stima la durata di un ciclo di clock:
+Esegue l’operazione inversa della precedente.  
+Inserendo un numero intero non negativo, il simulatore restituisce la sua rappresentazione binaria senza zeri iniziali superflui.
 
-1. **Rilevamento CPU**:
-   - **Linux**: legge `/proc/cpuinfo`
-   - **Windows**: consulta il registro di sistema
-   - **macOS**: esegue `sysctl -n machdep.cpu.brand_string`
+Esempio:
+```
+Input: 25
+Output: 11001
+```
 
-2. **Confronto con database interno**: il programma contiene un elenco di oltre 500 modelli di CPU con frequenze note.
-
-3. **Calcolo**:  
-   \[
-   \text{Durata ciclo (ns)} = \frac{1}{\text{Frequenza (Hz)}} \times 10^9
-   \]
-
-4. **Simulazione**: esegue 1000 cicli di clock virtuali, attendendo il tempo calcolato per ciascuno.
-
-Se la CPU non è riconosciuta, viene usata una frequenza predefinita di 1 GHz.
+Il risultato è salvato in `risultati_bin.txt`.  
+Questa funzione è utile per familiarizzare con la rappresentazione dei numeri nei sistemi digitali.
 
 ---
 
-### 0. Esci
+### 3.6 – ALU in Modalità PIPO (32 bit - 8x74181)
 
-Termina il programma in modo sicuro:
-- Libera la memoria dinamica allocata (`free(memoria)`)
-- Stampa un messaggio di conferma
-- Restituisce lo stato di uscita 0 al sistema operativo
+Questa modalità è un’estensione diretta del funzionamento dell’ALU a 4 bit.  
+Otto chip 74181 virtuali sono collegati in cascata, ognuno dei quali gestisce 4 bit. Insieme costituiscono un sistema a **32 bit** in grado di elaborare numeri interi molto grandi.
+
+L’utente inserisce due operandi decimali (A e B), i segnali di controllo e il carry iniziale. Il simulatore esegue tutte le operazioni necessarie, includendo la **propagazione del carry** e la sincronizzazione parallela dei registri.
+
+Il risultato, espresso sia in binario sia in decimale, viene memorizzato in `risultati_alu32.txt`.
 
 ---
 
-## Input da file
+### 3.7 – ALU PIPO (32 bit) con Clock
 
-Il simulatore supporta l’input batch tramite file di testo. Se un file non esiste, viene creato automaticamente con valori di esempio.
+Questa modalità è identica alla precedente ma aggiunge un ritardo temporale controllato.  
+Simula così un sistema hardware con tempi di elaborazione realistici, utile per esperimenti di sincronizzazione e temporizzazione dei segnali.
 
-| Funzione | File di input | Formato richiesto |
-|----------|---------------|-------------------|
-| ALU 4-bit | `input_alu.txt` | `Cn: <0>`<br>`M: <1>`<br>`A0: <1>`<br>`B0: <0>`<br>... |
-| ALU 32-bit | `input_alu32.txt` | `Operando A: <255>`<br>`Operando B: <128>`<br>`Cn: <0>`<br>`M: <0>`<br>`S0: <1>` ... |
+---
+
+### 3.8 – Visualizza Memoria
+
+Il simulatore memorizza ogni risultato calcolato in una struttura dinamica gestita tramite `malloc` e `realloc`.  
+Selezionando questa opzione è possibile visualizzare l’intera cronologia delle operazioni eseguite, comprese le conversioni e i risultati intermedi.
+
+La memoria viene ampliata automaticamente quando si raggiunge la capacità massima e viene liberata in modo sicuro all’uscita dal programma.
+
+---
+
+### 3.9 – Calcolo del Clock
+
+Il modulo di rilevamento del clock analizza il processore host e calcola la durata media di un ciclo di clock.  
+A seconda del sistema operativo, utilizza diverse fonti:
+- `/proc/cpuinfo` su Linux,
+- il registro di sistema su Windows,
+- il comando `sysctl` su macOS.
+
+Il valore ottenuto viene confrontato con un database interno di CPU note per stimare la frequenza.  
+Se la CPU non è riconosciuta, il simulatore assume una frequenza predefinita di 1 GHz.  
+
+Viene quindi simulata una sequenza di 1000 cicli di clock, utile per test di prestazioni e temporizzazione.
+
+---
+
+## 4. Input da file
+
+Il simulatore può ricevere input da file di testo, una modalità utile per automatizzare test e sessioni di calcolo.  
+
+| Funzione | File di input | Formato |
+|-----------|---------------|---------|
+| ALU 4-bit | `input_alu.txt` | `Cn: <0>`<br>`M: <1>`<br>`A0: <1>`<br>`B0: <0>` |
+| ALU 32-bit | `input_alu32.txt` | `Operando A: <255>`<br>`Operando B: <128>` |
 | Bin → Dec | `input_bin.txt` | `Numero Binario: <1101>` |
 | Dec → Bin | `input_dec.txt` | `Numero Decimale: <13>` |
 
-I file di input devono rispettare esattamente la sintassi `<etichetta>: <valore>`, dove il valore è racchiuso tra `<` e `>`.
+Ogni riga deve rispettare il formato `<etichetta>: <valore>` e racchiudere il valore tra parentesi angolari.  
+Se un file richiesto non esiste, il programma ne genera automaticamente uno con valori di esempio.
 
 ---
 
-## Salvataggio dei risultati
+## 5. Salvataggio dei risultati
 
-Ogni operazione genera un output persistente:
+Ogni operazione produce un file di output aggiornato con l’ultimo risultato:
 
 | Tipo di operazione | File di output |
 |--------------------|----------------|
@@ -236,92 +238,59 @@ Ogni operazione genera un output persistente:
 | ALU 32-bit | `risultati_alu32.txt` |
 | Conversione bin→dec | `risultati_dec.txt` |
 | Conversione dec→bin | `risultati_bin.txt` |
-| Calcoli algebrici | `risultato_operazione.txt` |
+| Operazioni algebriche | `risultato_operazione.txt` |
 
-Tutti i file sono sovrascritti ad ogni esecuzione (non in modalità append), garantendo che contengano sempre l’ultimo risultato valido.
-
-In aggiunta, ogni risultato viene inserito in un buffer dinamico accessibile tramite l’opzione 8.
+Tutti i file vengono sovrascritti a ogni esecuzione, in modo da contenere sempre i dati più recenti e coerenti con la sessione attuale.
 
 ---
 
-## Compatibilità multipiattaforma
+## 6. Compatibilità e portabilità
 
-Il codice rileva automaticamente il sistema operativo e adatta le chiamate di sistema:
+Il simulatore è completamente multipiattaforma.  
+Adatta automaticamente le funzioni di sistema a seconda dell’ambiente di esecuzione, utilizzando:
 
-- **Gestione del tempo**: `nanosleep` su Unix-like, `Sleep` su Windows
-- **Lettura CPU**: percorsi e comandi specifici per ogni piattaforma
-- **Esecuzione comandi**: `popen`/`_popen` con alias per compatibilità
+- `nanosleep` su sistemi Unix-like,  
+- `Sleep` su Windows,  
+- `popen` o `_popen` per la lettura dei comandi di sistema.
 
-Il programma è stato testato su:
-- Ubuntu 22.04, Fedora 38
-- Windows 10/11 con MinGW e MSVC
-- macOS Ventura e Sonoma
-
----
-
-## Riferimento operazioni ALU 74181
-
-Il chip 74181 seleziona la funzione tramite i segnali **M**, **Cn** e **S0–S3**. Le tabelle seguenti elencano tutte le 32 operazioni supportate.
-
-### Modalità logica (M = 1)
-
-In questa modalità, il segnale **Cn è ignorato**. Le operazioni sono puramente booleane.
-
-| S3 S2 S1 S0 | Operazione (F) |
-|-------------|----------------|
-| 0 0 0 0 | NOT(A) |
-| 0 0 0 1 | NOT(A OR B) |
-| 0 0 1 0 | NOT(A) AND B |
-| 0 0 1 1 | 0 |
-| 0 1 0 0 | NOT(A AND B) |
-| 0 1 0 1 | NOT(B) |
-| 0 1 1 0 | A XOR B |
-| 0 1 1 1 | A AND NOT(B) |
-| 1 0 0 0 | NOT(A) OR B |
-| 1 0 0 1 | NOT(A XOR B) |
-| 1 0 1 0 | B |
-| 1 0 1 1 | A AND B |
-| 1 1 0 0 | 1 |
-| 1 1 0 1 | A OR NOT(B) |
-| 1 1 1 0 | A OR B |
-| 1 1 1 1 | A |
-
-### Modalità aritmetica (M = 0)
-
-In questa modalità, **Cn determina se viene aggiunto un riporto iniziale**. Le operazioni includono somme, sottrazioni e incrementi/decrementi.
-
-| S3 S2 S1 S0 | Cn = 0 → Operazione | Cn = 1 → Operazione |
-|-------------|----------------------|----------------------|
-| 0 0 0 0 | A + 1 | A |
-| 0 0 0 1 | (A + B) + 1 | A + B |
-| 0 0 1 0 | (A + NOT(B)) + 1 | A + NOT(B) |
-| 0 0 1 1 | 0 | -1 |
-| 0 1 0 0 | A + (A AND NOT(B)) + 1 | A + (A AND NOT(B)) |
-| 0 1 0 1 | (A + B) + (A AND NOT(B)) + 1 | (A + B) + (A AND NOT(B)) |
-| 0 1 1 0 | A - B | A - B - 1 |
-| 0 1 1 1 | A AND NOT(B) | (A AND NOT(B)) - 1 |
-| 1 0 0 0 | A + (A AND B) + 1 | A + (A AND B) |
-| 1 0 0 1 | A + B + 1 | A + B |
-| 1 0 1 0 | (A + NOT(B)) + (A AND B) + 1 | (A + NOT(B)) + (A AND B) |
-| 1 0 1 1 | A AND B | (A AND B) - 1 |
-| 1 1 0 0 | A + A + 1 | A + A |
-| 1 1 0 1 | (A + B) + A + 1 | (A + B) + A |
-| 1 1 1 0 | (A + NOT(B)) + A + 1 | (A + NOT(B)) + A |
-| 1 1 1 1 | A | A - 1 |
-
-> **Note**:
-> - `+` indica **OR logico** in modalità logica, **somma aritmetica** in modalità aritmetica.
-> - `*` o `AND` indica **AND logico**.
-> - `NOT(B)` equivale a complemento a 1 di B.
-> - `-1` in binario a 4 bit corrisponde a `1111`.
+Testato con successo su:
+- Ubuntu 22.04 e Fedora 38;  
+- Windows 10 e 11 con MinGW e MSVC;  
+- macOS Ventura e Sonoma.
 
 ---
 
-## Autore e licenza
+## 7. Risoluzione dei problemi
+
+**Il programma non parte su Windows:** assicurarsi che MinGW o un compilatore C compatibile sia installato e presente nel PATH.  
+**I file di output non vengono trovati:** vengono salvati nella stessa cartella dell’eseguibile.  
+**Il simulatore si chiude immediatamente:** eseguire il programma da terminale per leggere eventuali messaggi d’errore.  
+**Errori nei file di input:** controllare che i valori siano racchiusi tra parentesi `< >` e che i nomi delle etichette siano esatti.  
+**Rallentamenti evidenti:** disattivare le modalità con clock (opzioni 2 e 7) per una risposta immediata.
+
+---
+
+## 8. Approfondimenti e note storiche
+
+Il chip **74181** fu progettato da Texas Instruments nel 1970 e rappresentò una rivoluzione: per la prima volta, un’unità aritmetico-logica completa poteva essere integrata in un singolo circuito.  
+
+Veniva utilizzato in sistemi come il **PDP-11**, e fu un punto di riferimento nello sviluppo dei primi microprocessori.  
+Il simulatore ripropone fedelmente le sue funzioni principali, offrendo la possibilità di comprendere i principi base di ogni CPU moderna.
+
+---
+
+## 9. Autore e licenza
 
 - **Autore**: Leonardo Galli  
-- **Ultimo aggiornamento**: 29 ottobre 2025  
-- **Licenza**: [GNU General Public License v3.0 (GPL-3.0)](https://www.gnu.org/licenses/gpl-3.0.html)  
-- **Repository ufficiale**: [https://github.com/Leo-Galli/74181](https://github.com/Leo-Galli/74181)  
+- **Ultimo aggiornamento**: 30 ottobre 2025  
+- **Licenza**: [GNU GPL v3.0](https://www.gnu.org/licenses/gpl-3.0.html)  
+- **Repository ufficiale**: [https://github.com/Leo-Galli/74181](https://github.com/Leo-Galli/74181)
 
-Il codice è open source: è possibile usarlo, modificarlo e distribuirlo, purché le modifiche siano rese disponibili con la stessa licenza.
+Il codice è open source e può essere liberamente studiato, modificato e distribuito secondo i termini della licenza GPL-3.0.
+
+---
+
+## 10. Conclusione
+
+Il **Simulatore ALU 74181** è uno strumento didattico e sperimentale che permette di osservare, comprendere e manipolare il comportamento logico-aritmetico di un chip storico in un contesto moderno.  
+La chiarezza dell’interfaccia e la semplicità d’uso lo rendono adatto a ogni tipo di utente, dall’appassionato al principiante, consentendo di riscoprire i fondamenti dell’elaborazione digitale attraverso un’esperienza interattiva e fedele ai principi originali del calcolo elettronico.
