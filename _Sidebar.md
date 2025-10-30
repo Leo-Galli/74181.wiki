@@ -27,6 +27,7 @@
 <a href="https://github.com/Leo-Galli/74181/wiki/Contributi">• Contributi</a><br>
 
 <b>Info</b><br>
+<a href="https://github.com/Leo-Galli/74181/wiki/Storia">• Storia</a><br>
 <a href="https://github.com/Leo-Galli/74181/blob/main/LICENSE">• Licenza</a><br>
 
 </div>
