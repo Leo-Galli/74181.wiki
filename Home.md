@@ -1,3 +1,6 @@
+# HomePage
+La Wiki è attualmente in manutenzione tornerà disponibile a breve.
+<!--
 # Simulatore ALU 74181
 
 Il **Simulatore ALU 74181** è un progetto scritto in **C (C99)** che riproduce il comportamento del chip TTL **74181**, storica unità aritmetico-logica (ALU) a 4 bit utilizzata nei calcolatori degli anni ’70.  
@@ -32,3 +35,4 @@ Il simulatore include anche una versione estesa a **32 bit**, realizzata tramite
 - Datasheet originale Texas Instruments – **SN74181**  
 - [Wikipedia – 74181](https://en.wikipedia.org/wiki/74181)  
 - [Schema logico CircuitVerse](https://circuitverse.org/users/311719/projects/alu-74181-final)  
+-->
